@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(YogaMeditationScheduleApp());
+
+class YogaMeditationScheduleApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Yoga & Meditation Schedule',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      home: ScheduleScreen(),
+    );
+  }
+}
+
+class ScheduleScreen extends StatelessWidget {
+  final List<Session> schedule = [
+    Session(
+      type: 'Yoga',
+      title: 'Morning Yoga',
+      time: '6:30 AM - 7:30 AM',
+      description: 'Start your day with energizing yoga poses.',
+    ),
+    Session(
+      type: 'Meditation',
+      title: 'Midday Meditation',
+      time: '12:00 PM - 12:30 PM',
+      description: 'Relax and refresh your mind with meditation.',
+    ),
+    Session(
+      type: 'Yoga',
+      title: 'Evening Yoga',
+      time: '6:00 PM - 7:00 PM',
+      description: 'Wind down with calming yoga practices.',
+    ),
+    Session(
+      type: 'Meditation',
+      title: 'Night Meditation',
+      time: '9:00 PM - 9:20 PM',
+      description: 'Prepare for restful sleep with meditation.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Yoga & Meditation Schedule'),
+      ),
+      body: ListView.builder(
+        itemCount: schedule.length,
+        itemBuilder: (context, index) {
+          final session = schedule[index];
+          return Card(
+            margin: EdgeInsets.all(8.0),
+            child: ListTile(
+              leading: Icon(
+                session.type == 'Yoga' ? Icons.self_improvement : Icons.spa,
+                color: session.type == 'Yoga' ? Colors.orange : Colors.green,
+              ),
+              title: Text(session.title),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Time: ${session.time}'),
+                  SizedBox(height: 4),
+                  Text(session.description),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class Session {
+  final String type; 
+  final String title;
+  final String time;
+  final String description;
+
+  Session({required this.type, required this.title, required this.time, required this.description});
+}
